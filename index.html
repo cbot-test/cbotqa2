@@ -233,12 +233,13 @@
 
         // Handle incoming window messages
         function handleMessage(event) {
+           console.log("Raw window message received from:", event.origin, "with data:", event.data);
           if (!event.data || typeof event.data !== "object") {
             return;
           }
 
           const payload = event.data;
-
+           console.log("Payload type:", payload.type);
           try {
             switch (payload.type) {
               case "chasitor.sendMessage":
@@ -247,9 +248,11 @@
                 }
                 break;
               case "read.cookie":
+                console.log("Matched 'read.cookie' -> calling sendCookieData()");
                 sendCookieData(event);
                 break;
               default:
+                console.log("Unhandled payload type:", payload.type);
                 break;
             }
           } catch (error) {
