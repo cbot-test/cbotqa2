@@ -194,7 +194,20 @@
 
         // Send cookie and consent details to chat session
         function sendCookieData(event) {
-          const cookieValue = '6e9497fe159c3945';
+          //const cookieValue = '6e9497fe159c3945';
+           
+          // Hardcode as valid JSON string:
+          const cookieValue = JSON.stringify({
+            anonymousId: "6e9497fe159c3945",
+            consents: [
+              {
+                consent: {
+                  status: "OptIn"
+                }
+              }
+            ]
+          });
+ 
           if (!cookieValue) {
             console.log("No cookie data available for chatbot");
             return;
